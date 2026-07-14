@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Nexus API",
+    "version": "1.0.0",
+    "description": "Investor and entrepreneur collaboration APIs."
+  },
+  "servers": [{ "url": "http://localhost:5000/api" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    }
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Backend and database status", "responses": { "200": { "description": "OK" } } } },
+    "/auth/register": { "post": { "summary": "Register investor or entrepreneur", "responses": { "201": { "description": "Created" } } } },
+    "/auth/login": { "post": { "summary": "Login and receive JWT", "responses": { "200": { "description": "Authenticated" } } } },
+    "/auth/me": { "get": { "summary": "Current user", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "User" } } } },
+    "/auth/users": { "get": { "summary": "Find users by role", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Users" } } } },
+    "/auth/2fa/request": { "post": { "summary": "Create mock OTP", "responses": { "200": { "description": "OTP requested" } } } },
+    "/auth/2fa/verify": { "post": { "summary": "Verify mock OTP", "responses": { "200": { "description": "Verified" } } } },
+    "/profile": {
+      "get": { "summary": "Get profile", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Profile" } } },
+      "put": { "summary": "Update profile", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } }
+    },
+    "/meetings": {
+      "get": { "summary": "List meetings", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Meetings" } } },
+      "post": { "summary": "Schedule meeting with conflict detection", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Meeting created" }, "409": { "description": "Conflict" } } }
+    },
+    "/meetings/{id}/respond": { "patch": { "summary": "Accept or reject meeting", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Updated" } } } },
+    "/meetings/{id}/cancel": { "patch": { "summary": "Cancel meeting", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Cancelled" } } } },
+    "/video/rooms/{roomId}": { "get": { "summary": "Validate video room access", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Room" } } } },
+    "/documents": {
+      "get": { "summary": "List accessible documents", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Documents" } } },
+      "post": { "summary": "Upload document", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Uploaded" } } }
+    },
+    "/documents/{id}/file": { "get": { "summary": "Preview/download document", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "File stream" } } } },
+    "/documents/{id}/sign": { "post": { "summary": "Attach e-signature data URL", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Signed" } } } },
+    "/payments/transactions": { "get": { "summary": "Transaction history", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Transactions" } } } },
+    "/payments/deposit": { "post": { "summary": "Mock deposit", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Transaction" } } } },
+    "/payments/withdraw": { "post": { "summary": "Mock withdrawal", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Transaction" } } } },
+    "/payments/transfer": { "post": { "summary": "Mock transfer", "security": [{ "bearerAuth": [] }], "responses": { "201": { "description": "Transaction" } } } }
+  }
+}

@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --ink: #f6f1df;
+  --muted: #aaa38d;
+  --void: #050607;
+  --panel: rgba(16, 20, 24, 0.76);
+  --edge: rgba(247, 210, 123, 0.28);
+  --gold: #f7d27b;
+  --cyan: #54f0ff;
+  --green: #6aff9b;
+  --red: #ff6b7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(84, 240, 255, 0.2), transparent 26rem),
+    radial-gradient(circle at 85% 18%, rgba(247, 210, 123, 0.18), transparent 22rem),
+    linear-gradient(135deg, #050607 0%, #101217 52%, #030405 100%);
+  font-family: "Aptos Display", "Trebuchet MS", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(247, 210, 123, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(84, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: radial-gradient(circle at center, black, transparent 78%);
+  transform: perspective(700px) rotateX(58deg) translateY(-28vh) scale(1.6);
+  transform-origin: top center;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.nexus-shell {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.orb {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(247, 210, 123, 0.14);
+  border-radius: 50%;
+  filter: blur(0.2px);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  animation: orbit 16s linear infinite;
+}
+
+.orb.one {
+  top: -140px;
+  right: -120px;
+  box-shadow: inset 0 0 60px rgba(84, 240, 255, 0.16), 0 0 70px rgba(247, 210, 123, 0.12);
+}
+
+.orb.two {
+  bottom: -220px;
+  left: -170px;
+  animation-duration: 22s;
+}
+
+.glass {
+  border: 1px solid var(--edge);
+  background: linear-gradient(145deg, rgba(19, 24, 30, 0.82), rgba(8, 10, 12, 0.62));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  transform-style: preserve-3d;
+}
+
+.holo-card::after {
+  position: absolute;
+  inset: -60%;
+  content: "";
+  background: conic-gradient(from 180deg, transparent, rgba(84, 240, 255, 0.12), transparent, rgba(247, 210, 123, 0.12), transparent);
+  animation: sweep 9s linear infinite;
+  pointer-events: none;
+}
+
+.holo-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: #090a0b;
+  background: linear-gradient(135deg, var(--gold), #fff0b7 48%, var(--cyan));
+  box-shadow: 0 12px 36px rgba(247, 210, 123, 0.18);
+  font-weight: 800;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(246, 241, 223, 0.16);
+  border-radius: 999px;
+  padding: 10px 15px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.field {
+  width: 100%;
+  border: 1px solid rgba(247, 210, 123, 0.16);
+  border-radius: 16px;
+  padding: 12px 14px;
+  color: var(--ink);
+  background: rgba(2, 4, 7, 0.68);
+  outline: none;
+}
+
+.field:focus {
+  border-color: rgba(84, 240, 255, 0.7);
+  box-shadow: 0 0 0 4px rgba(84, 240, 255, 0.08);
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.tilt {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.tilt:hover {
+  border-color: rgba(84, 240, 255, 0.46);
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-3px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(247, 210, 123, 0.22);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--gold);
+  background: rgba(247, 210, 123, 0.07);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nexus-toast {
+  border: 1px solid rgba(247, 210, 123, 0.22) !important;
+  color: var(--ink) !important;
+  background: #11151a !important;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate3d(1, 1, 1, 0deg);
+  }
+  to {
+    transform: rotate3d(1, 1, 1, 360deg);
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 920px) {
+  .nexus-shell {
+    padding: 16px;
+  }
+
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+}

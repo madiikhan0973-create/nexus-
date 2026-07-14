@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Nexus API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000/api" }],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ava Founder\",\"email\":\"ava@nexus.demo\",\"password\":\"NexusPass1\",\"role\":\"entrepreneur\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"ava@nexus.demo\",\"password\":\"NexusPass1\"}" }
+      }
+    },
+    {
+      "name": "Update Profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/profile",
+        "body": { "mode": "raw", "raw": "{\"organization\":\"Nexus Labs\",\"sectors\":[\"AI\",\"Fintech\"]}" }
+      }
+    },
+    {
+      "name": "Schedule Meeting",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/meetings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Seed strategy session\",\"participantId\":\"{{participantId}}\",\"start\":\"2026-07-07T10:00:00.000Z\",\"end\":\"2026-07-07T11:00:00.000Z\",\"agenda\":\"Milestones and data room\"}"
+        }
+      }
+    },
+    {
+      "name": "Upload Document",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/documents",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "title", "value": "Investment memo", "type": "text" },
+            { "key": "document", "type": "file", "src": "" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mock Deposit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/payments/deposit",
+        "body": { "mode": "raw", "raw": "{\"amount\":25000,\"provider\":\"stripe_sandbox\",\"currency\":\"USD\"}" }
+      }
+    }
+  ]
+}
